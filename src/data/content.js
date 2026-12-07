@@ -26,7 +26,7 @@ export const hero = {
   subtitle: "From Divinity To Design",
   description:
     "Wearable art. Indian heritage. Modern elegance. Thoughtfully crafted — where tradition, craftsmanship, and every fabric breathe a story.",
-  ctaText: "EXPLORE THE COLLECTION",
+  ctaText: "EXPLORE COLLECTIONS",
   ctaAction: "#collections",
   backgroundImage: "/hero-bg-1.jpg",
 };
@@ -97,7 +97,8 @@ export const allCollections = [
       "Seven hand-painted Mulmul sarees crafted for the woman on the go — lightweight, breathable, and effortlessly chic in the peak of summer heat.",
     items: dhoopChhaonCollections,
     collectionInfo: dhoopChhaonCollectionInfo,
-    bottomNote: "Mul Mulmul Cotton · Hand-Painted · Contrast Lace · Blouse Included",
+    bottomNote:
+      "Mul Mulmul Cotton · Hand-Painted · Contrast Lace · Blouse Included",
   },
   {
     id: "winter-whispers",
@@ -107,7 +108,8 @@ export const allCollections = [
     description:
       "A hand-painted natural crepe saree — baby deer, blue orchids and a soft snowfall on a timeless black canvas.",
     items: winterWhispersCollections,
-    bottomNote: "Natural Crepe · Hand-Painted · Statement Pallu · Made to Order",
+    bottomNote:
+      "Natural Crepe · Hand-Painted · Statement Pallu · Made to Order",
   },
 ];
 

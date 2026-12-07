@@ -6,15 +6,14 @@ import {
   useMotionTemplate,
 } from "framer-motion";
 import { useState, useEffect } from "react";
-import Button from "../ui/Button";
 import FeaturedCollectionLink from "../ui/FeaturedCollectionLink";
 import { hero } from "../../data/content";
 import { homePageImages } from "../../data/homePageImages";
 import { cdnImage, backgroundWidth } from "../../utils/imageCdn";
 
 // ─── Config ──────────────────────────────────────────────────────────────────
-const SLIDE_DURATION_MS = 5000;   // how long each image shows
-const FADE_DURATION_S   = 1.8;    // crossfade transition length
+const SLIDE_DURATION_MS = 5000; // how long each image shows
+const FADE_DURATION_S = 1.8; // crossfade transition length
 
 // ─── Background Slideshow ────────────────────────────────────────────────────
 // Hero photos are portrait (~9:16)
@@ -61,7 +60,10 @@ const HeroSlideshow = () => {
             style={{ backgroundImage: `url(${slides[current]})` }}
             initial={{ scale: 1.06 }}
             animate={{ scale: 1 }}
-            transition={{ duration: SLIDE_DURATION_MS / 1000 + FADE_DURATION_S, ease: "linear" }}
+            transition={{
+              duration: SLIDE_DURATION_MS / 1000 + FADE_DURATION_S,
+              ease: "linear",
+            }}
           />
         </motion.div>
       </AnimatePresence>
@@ -78,11 +80,11 @@ const Hero = () => {
   const { scrollY } = useScroll();
 
   // Logo moves from centre to top-left header position on scroll
-  const logoScale    = useTransform(scrollY, [0, 200], [1, 0.23]);
+  const logoScale = useTransform(scrollY, [0, 200], [1, 0.23]);
   const logoXPercent = useTransform(scrollY, [0, 200], [0, -44]);
   const logoYPercent = useTransform(scrollY, [0, 200], [0, -28]);
-  const logoX        = useMotionTemplate`calc(-50% + ${logoXPercent}vw)`;
-  const logoY        = useMotionTemplate`calc(-50% + ${logoYPercent}vh)`;
+  const logoX = useMotionTemplate`calc(-50% + ${logoXPercent}vw)`;
+  const logoY = useMotionTemplate`calc(-50% + ${logoYPercent}vh)`;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -115,10 +117,10 @@ const Hero = () => {
 
       {/* Content — sits above the slideshow */}
       <div className="relative z-20 text-center px-4 max-w-4xl mx-auto">
-        {/* Invisible twin of the featured pill below — balances its height so the
+        {/* Invisible twin of the featured row below — balances its height so the
             vertically-centred text stays where it was under the pinned logo */}
-        <div className="invisible mb-6 md:mb-8" aria-hidden="true">
-          <FeaturedCollectionLink tabIndex={-1} />
+        <div className="invisible" aria-hidden="true">
+          <FeaturedCollectionLink tabIndex={-1} className="border-t" />
         </div>
 
         {/* Spacer for logo */}
@@ -143,31 +145,23 @@ const Hero = () => {
           {hero.description}
         </motion.p>
 
+        {/* Call to action: all collections (scrolls down) + featured collection
+            (its own page), joined into one block */}
         <motion.div
+          className="mx-auto w-full max-w-sm md:max-w-md rounded-2xl overflow-hidden shadow-2xl ring-1 ring-gold-400/50"
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.7 }}
         >
-          <Button
-            variant="primary"
-            size="lg"
+          <FeaturedCollectionLink className="border-t border-gold-400/40" />
+          <button
             onClick={() => scrollToSection(hero.ctaAction)}
+            className="w-full py-4 bg-gold-600 hover:bg-gold-700 text-white text-base md:text-lg font-medium uppercase tracking-wider transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
           >
             {hero.ctaText}
-          </Button>
-        </motion.div>
-
-        {/* Featured collection — its own page */}
-        <motion.div
-          className="mt-6 md:mt-8"
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.9 }}
-        >
-          <FeaturedCollectionLink />
+          </button>
         </motion.div>
       </div>
-
     </section>
   );
 };

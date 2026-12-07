@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { clsx } from "clsx";
 import Container from "../layout/Container";
 import { navigation } from "../../data/content";
+import { cdnImage } from "../../utils/imageCdn";
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -27,8 +28,11 @@ const Header = () => {
   return (
     <motion.header
       className={clsx(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled
+        "fixed top-0 left-0 right-0 transition-all duration-300",
+        // Open menu: solid background so the links are readable over the hero
+        // photo, and lifted above the hero logo (also z-50) so it doesn't cover them
+        mobileMenuOpen ? "z-[60]" : "z-50",
+        scrolled || mobileMenuOpen
           ? "bg-cream-50/95 backdrop-blur-md shadow-md"
           : "bg-transparent",
       )}
@@ -39,7 +43,31 @@ const Header = () => {
       <Container>
         <nav className="flex items-center justify-between py-4 md:py-6">
           {/* Logo removed - using Hero logo that transitions on scroll */}
-          <div className="w-14"></div> {/* Spacer for layout */}
+          {mobileMenuOpen ? (
+            // Menu open (phones): small brand lockup in the bar. While closed this
+            // spot stays empty — the hero logo slides into it on scroll.
+            <motion.a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("#home");
+              }}
+              className="md:hidden flex items-center gap-2"
+              aria-label="Vastraani — back to top"
+              initial={{ opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.25 }}
+            >
+              <img
+                src={cdnImage("/vastraani_logo_only-removebg-preview.png", { w: 96 })}
+                alt=""
+                className="h-8 w-auto"
+              />
+              <img src="/vastraani_wordmark.png" alt="Vastraani" className="h-[15px] w-auto" />
+            </motion.a>
+          ) : (
+            <div className="w-14" /> // Spacer for layout
+          )}
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
             {navigation.map((item) => (
@@ -66,9 +94,11 @@ const Header = () => {
           <button
             className={clsx(
               "md:hidden p-2",
-              scrolled ? "text-burgundy-900" : "text-cream-50",
+              scrolled || mobileMenuOpen ? "text-burgundy-900" : "text-cream-50",
             )}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
           >
             <svg
               className="w-6 h-6"
