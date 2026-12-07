@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import Container from "../layout/Container";
 import Section from "../layout/Section";
 import { about } from "../../data/content";
+import { responsiveImage, IMAGE_PRESETS } from "../../utils/imageCdn";
 
 const About = () => {
   return (
@@ -18,7 +19,9 @@ const About = () => {
           >
             <div className="relative h-[400px] md:h-[500px] lg:h-[600px] rounded-sm overflow-hidden shadow-2xl">
               <img
-                src={about.image}
+                {...responsiveImage(about.image, IMAGE_PRESETS.about)}
+                loading="lazy"
+                decoding="async"
                 alt="Our Story"
                 className="w-full h-full object-cover"
               />

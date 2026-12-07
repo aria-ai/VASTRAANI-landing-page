@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import Container from "../layout/Container";
 import Section from "../layout/Section";
 import SocialIcons from "../ui/SocialIcons";
@@ -10,9 +11,11 @@ import {
   shippingPolicy,
 } from "../../data/content";
 import { createWhatsAppLink, messageTemplates } from "../../utils/whatsapp";
+import { cdnImage } from "../../utils/imageCdn";
 
 const Footer = () => {
   const [activePolicy, setActivePolicy] = useState(null);
+  const { pathname } = useLocation();
 
   const openPolicy = (policy) => {
     setActivePolicy(policy);
@@ -31,7 +34,7 @@ const Footer = () => {
             <div>
               <div className="flex flex-col items-start mb-4">
                 <img
-                  src="/vastraani_logo.png"
+                  src={cdnImage("/vastraani_logo.png", { w: 200 })}
                   alt="Vastraani"
                   className="h-16 w-auto"
                 />
@@ -150,7 +153,11 @@ const Footer = () => {
                         </button>
                       ) : (
                         <a
-                          href={link.href}
+                          href={
+                            link.href.startsWith("#") && pathname !== "/"
+                              ? `/${link.href}`
+                              : link.href
+                          }
                           className="text-cream-200 hover:text-gold-400 transition-colors duration-300"
                         >
                           {link.name}

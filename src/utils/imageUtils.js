@@ -44,3 +44,25 @@ export const getCollectionImage = (collectionId, imageNumber, collectionName = n
   return `${basePath}/${imageNumber}.webp`;
 };
 
+/**
+ * Get a looping video clip + its poster for a collection variant
+ *
+ * Folder convention:
+ *   /collections/{collectionName}/{variantId}/videos/{n}.mp4   (720p H.264, no audio)
+ *   /collections/{collectionName}/{variantId}/videos/{n}.webp  (first frame, shown before play)
+ *
+ * @param {string} collectionId   - The variant identifier
+ * @param {number} videoNumber    - The clip number (1-indexed)
+ * @param {string} collectionName - Parent collection folder (optional)
+ * @returns {{ src: string, poster: string }}
+ */
+export const getCollectionVideo = (collectionId, videoNumber, collectionName = null) => {
+  const basePath = collectionName
+    ? `/collections/${collectionName}/${collectionId}`
+    : `/collections/${collectionId}`;
+
+  return {
+    src: `${basePath}/videos/${videoNumber}.mp4`,
+    poster: `${basePath}/videos/${videoNumber}.webp`,
+  };
+};

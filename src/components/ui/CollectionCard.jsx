@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import AutoScrollCarousel from "../ui/AutoScrollCarousel";
 import PriceDisplay from "../ui/PriceDisplay";
 import { getCollectionImages } from "../../utils/imageUtils";
@@ -13,11 +14,16 @@ import { getCollectionImages } from "../../utils/imageUtils";
  */
 const CollectionCard = ({ collection, onOpen }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const navigate = useNavigate();
+
+  // Items with their own product page open it; the rest open the modal
+  const handleClick = () =>
+    collection.pagePath ? navigate(collection.pagePath) : onOpen(collection);
 
   return (
     <motion.div
       className="relative h-[500px] md:h-[600px] overflow-hidden rounded-sm cursor-pointer group"
-      onClick={() => onOpen(collection)}
+      onClick={handleClick}
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
       whileHover={{ scale: 1.02 }}

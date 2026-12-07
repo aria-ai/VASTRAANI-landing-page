@@ -7,16 +7,33 @@ import {
 } from "framer-motion";
 import { useState, useEffect } from "react";
 import Button from "../ui/Button";
+import FeaturedCollectionLink from "../ui/FeaturedCollectionLink";
 import { hero } from "../../data/content";
 import { homePageImages } from "../../data/homePageImages";
+import { cdnImage, backgroundWidth } from "../../utils/imageCdn";
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 const SLIDE_DURATION_MS = 5000;   // how long each image shows
 const FADE_DURATION_S   = 1.8;    // crossfade transition length
 
 // ─── Background Slideshow ────────────────────────────────────────────────────
+// Hero photos are portrait (~9:16)
+const HERO_IMAGE_ASPECT = 9 / 16;
+
 const HeroSlideshow = () => {
   const [current, setCurrent] = useState(0);
+  // One size per visit, sized to this screen
+  const [slides] = useState(() => {
+    const w = backgroundWidth({ imageAspect: HERO_IMAGE_ASPECT });
+    return homePageImages.map((src) => cdnImage(src, { w }));
+  });
+
+  // Warm the cache for the next slide so the crossfade never shows a blank
+  useEffect(() => {
+    if (slides.length <= 1) return;
+    const next = new Image();
+    next.src = slides[(current + 1) % slides.length];
+  }, [current, slides]);
 
   useEffect(() => {
     if (homePageImages.length <= 1) return;
@@ -41,7 +58,7 @@ const HeroSlideshow = () => {
           {/* Subtle Ken Burns scale drift on each slide */}
           <motion.div
             className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: `url(${homePageImages[current]})` }}
+            style={{ backgroundImage: `url(${slides[current]})` }}
             initial={{ scale: 1.06 }}
             animate={{ scale: 1 }}
             transition={{ duration: SLIDE_DURATION_MS / 1000 + FADE_DURATION_S, ease: "linear" }}
@@ -87,7 +104,7 @@ const Hero = () => {
 
       {/* Animated Logo — transitions from centre to header on scroll */}
       <motion.img
-        src={hero.logo}
+        src={cdnImage(hero.logo, { w: 640 })}
         alt="Vastraani"
         className="fixed top-1/3 left-1/2 z-50 h-40 md:h-48 lg:h-64 w-auto pointer-events-none"
         style={{ scale: logoScale, x: logoX, y: logoY }}
@@ -98,6 +115,12 @@ const Hero = () => {
 
       {/* Content — sits above the slideshow */}
       <div className="relative z-20 text-center px-4 max-w-4xl mx-auto">
+        {/* Invisible twin of the featured pill below — balances its height so the
+            vertically-centred text stays where it was under the pinned logo */}
+        <div className="invisible mb-6 md:mb-8" aria-hidden="true">
+          <FeaturedCollectionLink tabIndex={-1} />
+        </div>
+
         {/* Spacer for logo */}
         <div className="h-40 md:h-48 lg:h-64 mb-6 md:mb-8" />
 
@@ -133,26 +156,18 @@ const Hero = () => {
             {hero.ctaText}
           </Button>
         </motion.div>
+
+        {/* Featured collection — its own page */}
+        <motion.div
+          className="mt-6 md:mt-8"
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.9 }}
+        >
+          <FeaturedCollectionLink />
+        </motion.div>
       </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1 }}
-      >
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="text-cream-50"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-              d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
-        </motion.div>
-      </motion.div>
     </section>
   );
 };

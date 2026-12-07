@@ -11,6 +11,7 @@ import {
   dhoopChhaonCollections,
   dhoopChhaonCollectionInfo,
 } from "./collections";
+import { winterWhispersCollections } from "./collectionPages";
 
 export const navigation = [
   { name: "HOME", href: "#home" },
@@ -97,6 +98,16 @@ export const allCollections = [
     items: dhoopChhaonCollections,
     collectionInfo: dhoopChhaonCollectionInfo,
     bottomNote: "Mul Mulmul Cotton · Hand-Painted · Contrast Lace · Blouse Included",
+  },
+  {
+    id: "winter-whispers",
+    tabLabel: "Winter Whispers ❄️",
+    heading: "WINTER WHISPERS",
+    subheading: "A quiet winter, painted by hand.",
+    description:
+      "A hand-painted natural crepe saree — baby deer, blue orchids and a soft snowfall on a timeless black canvas.",
+    items: winterWhispersCollections,
+    bottomNote: "Natural Crepe · Hand-Painted · Statement Pallu · Made to Order",
   },
 ];
 

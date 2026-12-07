@@ -27,7 +27,10 @@ const Section = ({
     <section
       id={id}
       className={clsx(
-        "relative",
+        // overflow-x-clip: hides slide-in animations that start off to the side
+        // (otherwise phones widen the page to fit them). Unlike overflow-hidden
+        // it doesn't create a scroll container, so position: sticky still works.
+        "relative overflow-x-clip",
         variantClasses[variant],
         paddingClasses[padding],
         className,

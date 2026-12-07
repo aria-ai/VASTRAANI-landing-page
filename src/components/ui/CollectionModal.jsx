@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback } from "react";
 import PriceDisplay from "./PriceDisplay";
 import InfoPanel from "./InfoPanel";
 import { getCollectionImages } from "../../utils/imageUtils";
+import { responsiveImage, IMAGE_PRESETS } from "../../utils/imageCdn";
 import { createWhatsAppLink, openWhatsApp } from "../../utils/whatsapp";
 
 /**
@@ -42,7 +43,7 @@ const ManualCarousel = ({ images, alt, initialIndex = 0, onImageChange }) => {
       <AnimatePresence mode="wait">
         <motion.img
           key={currentIndex}
-          src={images[currentIndex]}
+          {...responsiveImage(images[currentIndex], IMAGE_PRESETS.modal)}
           alt={`${alt} ${currentIndex + 1}`}
           className="max-w-full max-h-full object-contain"
           loading="lazy"

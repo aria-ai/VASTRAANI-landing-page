@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect, useCallback, useRef } from "react";
+import { responsiveImage, IMAGE_PRESETS } from "../../utils/imageCdn";
 
 /**
  * AutoScrollCarousel Component
@@ -47,7 +48,7 @@ const AutoScrollCarousel = ({
           <AnimatePresence mode="wait">
             <motion.img
               key={`${currentIndex}-${images[currentIndex]}`}
-              src={images[currentIndex]}
+              {...responsiveImage(images[currentIndex], IMAGE_PRESETS.card)}
               alt={`${alt} ${currentIndex + 1}`}
               className="absolute inset-0 w-full h-full object-cover"
               loading="lazy"

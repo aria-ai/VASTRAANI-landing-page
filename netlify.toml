@@ -2,3 +2,24 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+# Netlify Image CDN (/.netlify/images) — see src/utils/imageCdn.js.
+# Images under /public need no config. To also resize images hosted elsewhere
+# (e.g. public Google Drive files), allow their origin here (regex):
+# [images]
+#   remote_images = ["https://lh3\\.googleusercontent\\.com/.*"]
+
+# Link previews (WhatsApp etc.) — netlify/edge-functions/link-preview.js
+# Collection pages use a regex, not "/collections/*": that glob would also run
+# the function for every photo/video under /collections/<name>/<variant>/...
+[[edge_functions]]
+  path = "/"
+  function = "link-preview"
+
+[[edge_functions]]
+  path = "/terms"
+  function = "link-preview"
+
+[[edge_functions]]
+  pattern = "^/collections/[^/]+/?$"
+  function = "link-preview"
